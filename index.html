@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>나라신경외과의원</title>
+<meta name="description" content="대구 달서구 송현동 월촌역 도보 3분, 1999년 개원 나라신경외과의원. 척추·관절·통증 진료 및 진료시간·오시는 길 안내.">
+<style>
+  :root {
+    --bg: #f6f7f5;
+    --surface: #ffffff;
+    --surface-soft: #eef2ef;
+    --ink: #17211d;
+    --muted: #55635d;
+    --accent: #1d5b4c;
+    --accent-soft: #e3efe9;
+    --accent-ink: #ffffff;
+    --border: #dde4df;
+    --warn-bg: #f7f4eb;
+    --warn-ink: #6a5625;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101614;
+      --surface: #18211d;
+      --surface-soft: #202c27;
+      --ink: #eef3f0;
+      --muted: #a6b4ad;
+      --accent: #4ca389;
+      --accent-soft: #1d352d;
+      --accent-ink: #0b1411;
+      --border: #2a3933;
+      --warn-bg: #272216;
+      --warn-ink: #e2cb8b;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* 상단 배너 (병원 간판 느낌) */
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, #143f35 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 28px 24px 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(20, 63, 53, 0.16);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -36px;
+    top: -36px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: #ffffff;
+    color: #143f35;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* 빠른 상태 바 */
+  .quick-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .quick-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .quick-item .k {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .quick-item .v {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* 그리드 레이아웃 */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+    .full { grid-column: 1 / -1; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .card h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+  }
+  .card h2 .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* 원장님 인사말 */
+  .greeting {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--surface-soft);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 0;
+  }
+  .greeting .sign {
+    display: block;
+    margin-top: 10px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* 진료 과목 리스트 */
+  .dept-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 560px) {
+    .dept-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  .dept {
+    background: var(--surface-soft);
+    border-radius: 14px;
+    padding: 14px 15px;
+  }
+  .dept strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .tag-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .bmd-note {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+
+  /* 진료 시간표 */
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .hours-table tr {
+    border-bottom: 1px solid var(--border);
+  }
+  .hours-table tr:last-child { border-bottom: none; }
+  .hours-table th {
+    text-align: left;
+    padding: 9px 4px;
+    font-weight: 600;
+    color: var(--muted);
+    width: 42%;
+  }
+  .hours-table td {
+    text-align: right;
+    padding: 9px 4px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hours-table tr.closed td {
+    color: #c25555;
+  }
+  .note-box {
+    margin-top: 12px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  /* 오시는 길 */
+  .loc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .loc-row:last-of-type { border-bottom: none; }
+  .loc-row .lbl {
+    color: var(--muted);
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 66px;
+  }
+  .loc-row .val {
+    text-align: right;
+    color: var(--ink);
+  }
+  .loc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .btn-outline {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="badge">1999년 개원 · 대구 달서구 송현동</span>
+    <h1>나라신경외과의원</h1>
+    <p>척추·관절·통증 진료 · 27년 한자리에서 이웃의 건강을 지켜온 지역 주치의입니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tel:053-652-8500">📞 전화 문의 053-652-8500</a>
+      <a class="btn btn-ghost" href="#location">📍 오시는 길 보기</a>
+    </div>
+  </section>
+
+  <section class="quick-bar" aria-label="병원 핵심 요약">
+    <div class="quick-item">
+      <span class="k">전문의 진료</span>
+      <span class="v">신경외과 전문의</span>
+    </div>
+    <div class="quick-item">
+      <span class="k">지하철 접근</span>
+      <span class="v">월촌역 도보 3분</span>
+    </div>
+    <div class="quick-item">
+      <span class="k">보유 장비</span>
+      <span class="v">골밀도 검사기(BMD)</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card full">
+      <h2><span class="dot"></span>원장님 인사말</h2>
+      <p class="greeting">
+        1999년 송현동에 문을 연 이래, 나라신경외과의원은 환자 한 분 한 분의 통증과 일상에 귀 기울이는 진료를 이어왔습니다. 불필요한 과잉 진료 없이 정확한 진단과 차분한 보존적 치료로, 편안한 일상으로 돌아가실 수 있도록 성심껏 돕겠습니다.
+        <span class="sign">나라신경외과의원 원장 조현열</span>
+      </p>
+    </section>
+
+    <section class="card full">
+      <h2><span class="dot"></span>주요 진료 질환 안내</h2>
+      <div class="dept-list">
+        <div class="dept">
+          <strong>머리 · 턱 · 목 · 어깨</strong>
+          <div class="tag-wrap">
+            <span class="tag">긴장성 두통</span>
+            <span class="tag">악관절증후군</span>
+            <span class="tag">경상완증후군</span>
+            <span class="tag">오십견</span>
+            <span class="tag">회전근개염</span>
+          </div>
+        </div>
+        <div class="dept">
+          <strong>팔 · 손목 · 말초 신경</strong>
+          <div class="tag-wrap">
+            <span class="tag">손발저림</span>
+            <span class="tag">손목터널증후군</span>
+            <span class="tag">드퀘르뱅 병</span>
+          </div>
+        </div>
+        <div class="dept">
+          <strong>등 · 허리 · 골반</strong>
+          <div class="tag-wrap">
+            <span class="tag">요통 및 골반통</span>
+            <span class="tag">흉통</span>
+            <span class="tag">이상근증후군</span>
+          </div>
+        </div>
+        <div class="dept">
+          <strong>무릎 · 발 · 관절</strong>
+          <div class="tag-wrap">
+            <span class="tag">무릎관절염 및 무릎동통</span>
+            <span class="tag">족저근막염</span>
+          </div>
+        </div>
+      </div>
+      <div class="bmd-note">
+        골밀도 검사기(BMD)를 보유하고 있어 골다공증 및 뼈 건강 확인 진료도 함께 받아보실 수 있습니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>진료시간 안내</h2>
+      <table class="hours-table">
+        <tr><th>월 · 화 · 수 · 금</th><td>09:00 ~ 18:00</td></tr>
+        <tr><th>목 · 토요일</th><td>09:00 ~ 13:00 (오전)</td></tr>
+        <tr><th>점심시간</th><td>13:00 ~ 14:00</td></tr>
+        <tr class="closed"><th>일요일 · 공휴일</th><td>휴진</td></tr>
+      </table>
+      <div class="note-box">
+        목요일과 토요일은 점심시간 없이 오전 1시까지 진료합니다. 학회 일정이나 임시 휴진 여부는 방문 전 전화로 확인해 주세요.
+      </div>
+    </section>
+
+    <section class="card" id="location">
+      <h2><span class="dot"></span>오시는 길 · 문의</h2>
+      <div class="loc-row">
+        <span class="lbl">주소</span>
+        <span class="val">대구광역시 달서구 월배로 327, 1층 (송현동)</span>
+      </div>
+      <div class="loc-row">
+        <span class="lbl">지하철</span>
+        <span class="val">대구 1호선 월촌역 도보 약 3분 (140m)</span>
+      </div>
+      <div class="loc-row">
+        <span class="lbl">전화번호</span>
+        <span class="val">053-652-8500</span>
+      </div>
+      <div class="loc-actions">
+        <a class="btn-outline" href="tel:053-652-8500">📞 바로 전화하기</a>
+        <a class="btn-outline" href="https://map.naver.com/p/search/%EB%82%98%EB%9D%BC%EC%8B%A0%EA%B2%BD%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%8C%80%EA%B5%AC%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EC%9B%94%EB%B0%B0%EB%A1%9C%20327" target="_blank">🗺️ 네이버 지도 열기</a>
+      </div>
+    </section>
+  </div>
+
+  <footer style="margin-top:20px; text-align:center; font-size:12.5px; color:var(--muted);">© 나라신경외과의원 · 대구광역시 달서구 월배로 327, 1층 · 053-652-8500</footer>
+</div>
+</body>
+</html>
